@@ -1,7 +1,7 @@
 {
     "version":  2,
     "updated":  "2026-12-08",
-    "syncUrl":  "",
+    "syncUrl":  "https://raw.githubusercontent.com/kidlol/MiniProject-BattreyTray/main/devices.json",
     "vendors":  {
                     "03F0":  "HP (HyperX)",
                     "045E":  "Microsoft",

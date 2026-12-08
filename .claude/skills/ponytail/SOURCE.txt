@@ -1,0 +1,2 @@
+﻿Source: https://github.com/DietrichGebert/ponytail (skills/ponytail/SKILL.md, plugin v5.3.3), MIT license.
+Installed as a project skill only; the plugin's hooks and task ledger were intentionally not installed.

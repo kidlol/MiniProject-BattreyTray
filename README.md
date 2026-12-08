@@ -3,7 +3,7 @@
 Aplikasi tray Windows yang ringan untuk memantau baterai periferal wireless: mouse, keyboard, dan headset lewat dongle 2.4GHz maupun Bluetooth.
 
 ## Instalasi (untuk pengguna)
-1. Buka halaman **Releases** repo ini, lalu unduh `BatteryTray.zip` versi terbaru.
+1. Buka halaman [**Releases**](https://github.com/kidlol/MiniProject-BattreyTray/releases), lalu unduh `BatteryTray.zip` versi terbaru.
 2. Ekstrak ke folder yang tetap, misalnya `D:\Apps\BatteryTray\`. Jangan jalankan langsung dari dalam zip.
 3. Klik dua kali `BatteryTray.exe`. Ikonnya muncul di system tray, dekat jam.
    - Kalau muncul **"Windows protected your PC"**, klik **More info → Run anyway**. Peringatan ini muncul karena exe belum bertanda tangan digital.
