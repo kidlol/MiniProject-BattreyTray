@@ -1,0 +1,8 @@
+# build output
+BatteryTray.exe
+*.zip
+release/
+
+# local tooling
+*.pdb
+.vs/

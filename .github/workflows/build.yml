@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write   # needed only to publish a release on tags
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (built-in .NET Framework compiler)
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Validate devices.json
+        shell: pwsh
+        run: |
+          $j = Get-Content devices.json -Raw | ConvertFrom-Json
+          if ($j.devices.Count -lt 1) { throw 'devices.json has no devices' }
+          Write-Host "devices.json v$($j.version): $($j.devices.Count) devices"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory release | Out-Null
+          Copy-Item BatteryTray.exe, devices.json, README.md, LICENSE release/
+          Compress-Archive -Path release/* -DestinationPath BatteryTray.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BatteryTray
+          path: BatteryTray.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" BatteryTray.zip --title "BatteryTray ${{ github.ref_name }}" --generate-notes
